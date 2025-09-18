@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Witness</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Nepali script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Using a custom font for better Nepali character rendering */
+        body {
+            font-family: 'Mukta', sans-serif;
+        }
+
+        /* Reusable animation keyframes */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: black;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            50% {
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* This is the container for all text lines. It handles the final glow effect. */
+        .text-container {
+            /* The glow animation starts after all typing animations are complete (~4.5s) */
+            animation: glow 2.5s linear infinite alternate 4.5s;
+        }
+
+        /* Base styles for each line of the typewriter text */
+        .typewriter-line {
+            display: inline-block; /* Allows width animation to work */
+            overflow: hidden;      /* Hides text until revealed by width animation */
+            border-right: .12em solid black; /* The typewriter cursor */
+            white-space: nowrap;   /* Ensures text doesn't wrap during animation */
+            letter-spacing: .1rem;
+            width: 0;              /* Start with zero width */
+            animation-fill-mode: forwards; /* Keep the final state of the animation */
+        }
+
+        /* Animation for the first line */
+        .line-1 {
+            /* Animate typing for 1.4s with 26 steps. The cursor blinks twice. */
+            animation: typing 1.4s steps(26, end) forwards,
+                       blink-caret .75s step-end 2 forwards;
+        }
+
+        /* Animation for the second line */
+        .line-2 {
+            /* Starts after a 1.4s delay. Animation runs for 1.6s with 30 steps. */
+            animation: typing 1.6s steps(30, end) 1.4s forwards,
+                       blink-caret .75s step-end 2 1.4s forwards;
+        }
+
+        /* Animation for the third line */
+        .line-3 {
+            /* Starts after a 3s delay. Animation runs for 1.5s with 21 steps. */
+            /* The cursor now blinks a few times after typing is done and then disappears. */
+            animation: typing 1.5s steps(21, end) 3.0s forwards,
+                       blink-caret .75s step-end 4 3.0s forwards;
+        }
+    </style>
+</head>
+<body class="bg-white text-black flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- 
+      Main content container.
+      The centering is handled by multiple layers for robustness:
+      1. The <body> tag uses flexbox to center this entire div in the middle of the screen.
+      2. The 'text-center' class on this div ensures its direct content is horizontally centered.
+    -->
+    <div class="text-center">
+        <!-- Image/Logo at the center -->
+        <img src="main.png" 
+             alt="Time Witness Logo" 
+             class="mx-auto mb-10 rounded-full shadow-2xl border-4 border-gray-800">
+
+        <!-- Animated Text Container -->
+        <div class="text-container">
+            <!-- 
+                This H1 container uses Flexbox to manage the layout of the text spans inside.
+                - 'flex flex-col': On mobile, stacks the text lines vertically.
+                - 'items-center': Centers the stacked lines horizontally on mobile.
+                - 'md:flex-row': On medium screens and up, arranges the lines in a single row.
+                - 'md:flex-wrap': Allows the text to wrap if the screen is very narrow.
+                - 'justify-center': Centers the row of text on larger screens.
+            -->
+            <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 flex flex-col items-center md:flex-row md:flex-wrap justify-center">
+                <!-- Each line of text is a separate span with its own animation class -->
+                <span class="typewriter-line line-1">सत्यनिष्ठा नै हाम्रो आधार,</span>
+                <!-- 'md:ml-2' adds a small space between text parts on desktop view -->
+                <span class="typewriter-line line-2 md:ml-2">समयको यथार्थ जस्ताको तस्तै,</span>
+                <span class="typewriter-line line-3 md:ml-2">भ्रामक प्रचारको अन्त्य।</span>
+            </h1>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
